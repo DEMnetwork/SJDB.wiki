@@ -88,4 +88,4 @@ public class Main {
 }
 ```
 
-Don't worry if you don't know how the **SJDB API** works
+Don't worry if you don't know how the **SJDB API** works, I'll explain that later.
