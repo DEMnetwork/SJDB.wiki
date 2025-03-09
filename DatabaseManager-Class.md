@@ -36,7 +36,7 @@ Returns: A `io.github.demnetwork.sjdb.Database` instance that represents the Dat
 
 + `public void createDatabase(String user, String password, String path) throws IOException`
 
-This method creates a database and saves it into a file.
+This method creates a Database and saves it into a file.
 
 Throws:
 
@@ -48,6 +48,30 @@ Returns: N\A
 
 No Public Inner Types.
 
+## Example Usage
+
++ Access database
+
+**Maven/Classpath installation**: 
+
+```java
+import io.github.demnetwork.sjdb.*
+
+public class Main {
+    public static void main(String[] args) {
+        DatabaseManager mgr = new DatabaseManager();
+        Database db = null;
+        try {
+            db = mgr.access();
+        } catch (Throwable t) {
+            // Handle Exception here
+        }
+        if (db != null) {
+            // Do something with the Database
+        }
+    }
+}
+```
 
 
 
