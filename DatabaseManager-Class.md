@@ -107,6 +107,8 @@ public class Main {
 }
 ```
 
+(**Note**: make sure to close the `URLClassLoader` after you no longer need to load classes)
+
 
 
 
