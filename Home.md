@@ -12,7 +12,9 @@ This Wiki will guide you into how to use SJDB.
 
 If you need help installing SJDB [click here](https://github.com/DEMnetwork/SJDB/issues/1)
 
-## Writting your first Program using SJDB
+If you only need to use the SJDB API you should go with Maven. If you don't have Maven, you should either get Maven or use Classpath method, but if you really need Maximum Flexibility and Dynamic loading, use Reflection.
+
+## Writing your first Program using SJDB
 
 ### Maven/Classpath
 
