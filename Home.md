@@ -45,3 +45,45 @@ public class Main {
     }
 }
 ```
+
+Don't worry if you don't know what this does right now, I'll explain you what this does later.
+
+### Reflection
+
+**This tutorial applies if you installed SJDB via Reflection method**
+
+```java
+import java.io.*;
+import java.lang.reflect.*;
+import java.net.*;
+import java.util.*;
+
+public class Main {
+
+        private static int bn = 0;
+
+        public static void main(String[] args) throws Exception {
+                File f = new File("./SJDB/sjdb.jar"); // Get File Object
+                if (!f.exists()) {
+                    throw new Error("Cannot find SJDB jar file"); // Throw error if file is not found
+                }
+                URLClassLoader cl = new URLClassLoader(new URL[] { f.toURI().toURL() }); // Create a class loader
+                Class<?> runtimeClass = cl.loadClass("io.github.demnetwork.sjdb.internal.SJDBRuntime"); // Get the SJDBRuntime class
+                bn = ((Integer) runtimeClass.getMethod("getBuildNumber").invoke(null)).intValue(); // Get the Build Number from SJDBRuntime
+                if (bn != 1) {
+                    cl.close(); // Close URLClassLoader
+                    throw new Error("Incompatible SJDB Version."); // Throw error due to incompatible version
+                }
+                Class<?> databaseManagerClass = cl.loadClass("io.github.demnetwork.sjdb.DatabaseManager");
+                Object databaseMgr = databaseManagerClass.getConstructor().newInstance();
+                Method dbCreate = databaseManagerClass.getMethod("createDatabase", String.class, String.class, String.class);
+                dbCreate.invoke(databaseMgr, "username", "password", "path/to/newDtabase.sdb");
+                Method dbAccess = databaseManagerClass.getMethod("access", String.class, String.class, String.class);
+                Object db = dbAccess.invoke("path/to/newDatabase.sdb", "username", "password");
+                Class<?> dbClass = cl.loadClass("io.github.demnetwork.sjdb.Database");
+                Class<?> dbRootClass = cl.loadClass("io.github.demnetwork.sjdb.dbelements.DBRootElement");
+                Object root = dbClass.getMethod("getRoot").invoke();
+                System.out.println("\'Database.getRoot().toString()\' result: " + root.toString());
+        }
+}
+```
