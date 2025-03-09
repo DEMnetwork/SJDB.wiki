@@ -25,7 +25,7 @@ import io.github.demnetwork.sjdb.*
 
 public class Main {
     public static void main(String[] args) {
-        DatabaseManager mgr = new DatabaseManager(); // Creating a new Instance of SJDB
+        DatabaseManager mgr = new DatabaseManager(); // Creating a new Instance of DatabaseManager
         try {
             mgr.createDatabase("username", "password", "path/to/newDatabase.sdb"); // Creating a new Database
         } catch (IOException e) {
