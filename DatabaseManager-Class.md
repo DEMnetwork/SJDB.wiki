@@ -50,7 +50,7 @@ No Public Inner Types.
 
 ## Example Usage
 
-+ Access database
+Example: **Accessing a Database**
 
 **Maven/Classpath installation**: 
 
@@ -72,6 +72,41 @@ public class Main {
     }
 }
 ```
+
+**Reflection installation**
+
+```java
+import java.lang.reflect.*
+import java.net.*
+import java.util.*
+import java.io.*;
+
+public class Main {
+    private static int bn;
+
+    public static void main(String[] args) throws Exception {
+        File f = new File("./SJDB/sjdb.jar"); // Get File Object
+        if (!f.exists())
+            throw new Error("Cannot find SJDB jar file"); // Throw error if file is not found
+        URLClassLoader cl = new URLClassLoader(new URL[] { f.toURI().toURL() }); // Create a class loader
+        Class<?> runtimeClass = cl.loadClass("io.github.demnetwork.sjdb.internal.SJDBRuntime"); // Get the SJDBRuntime class
+        bn = ((Integer) runtimeClass.getMethod("getBuildNumber").invoke(null)).intValue(); // Get the Build Number from SJDBRuntime
+        if (bn != 1) {
+            cl.close(); // Close URLClassLoader
+            throw new Error("Incompatible SJDB Version."); // Throw error due to incompatible version
+        }
+        //Load Classes
+        Class<?> databaseManagerClass = cl.loadClass("io.github.demnetwork.sjdb.DatabaseManager");
+        Class<?> dbClass = cl.loadClass("io.github.demnetwork.sjdb.Database");
+        //Create Objects
+        Object mgr = databaseManagerClass.getConstructor().newInstance();
+        Method mgrAccessMethod = databaseManager.getMethod("access", String.class, String.class, String.class);
+        Object db = mgrAccessMethod.invoke(mgr, "path/to/database.sdb", "username", "password");
+        //Do something with the db Object
+    }
+}
+```
+
 
 
 
