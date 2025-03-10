@@ -1,0 +1,1 @@
+[![Maven Package](https://github.com/DEMnetwork/SJDB/actions/workflows/maven-publish.yml/badge.svg?branch=main)](https://github.com/DEMnetwork/SJDB/actions/workflows/maven-publish.yml)
