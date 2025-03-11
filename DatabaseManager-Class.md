@@ -20,13 +20,13 @@ Implemented Interfaces: none
 
 + `public DatabaseManager()`
 
-This constructor instantiates a DatabaseManager instance.
+This constructor instantiates a [DatabaseManager](https://github.com/DEMnetwork/SJDB/wiki/DatabaseManager-Class/) instance.
 
 ### Instance Methods
 
 + `public Database access(String path, String user, String password) throws Throwable`
 
-This method allows access for a Specific Database given the credentials(Username and Password)
+This method allows access for a Specific [Database](https://github.com/DEMnetwork/SJDB/wiki/Database-Class/) given the credentials(Username and Password)
 
 Throws:
 
@@ -36,7 +36,7 @@ Returns: A `io.github.demnetwork.sjdb.Database` instance that represents the Dat
 
 + `public void createDatabase(String user, String password, String path) throws IOException`
 
-This method creates a Database and saves it into a file.
+This method creates a [Database](https://github.com/DEMnetwork/SJDB/wiki/Database-Class/) and saves it into a file.
 
 Throws:
 
