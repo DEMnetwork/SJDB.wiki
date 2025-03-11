@@ -19,3 +19,5 @@ SJDB Is licensed under the [MIT License](https://github.com/DEMnetwork/SJDB/blob
 > **LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,**
 > **OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE**
 > **SOFTWARE.**
+
+The license above states that you can use, modify, and distribute the software, even commercially, as long as the license above is included.
