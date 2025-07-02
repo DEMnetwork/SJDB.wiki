@@ -4,7 +4,7 @@
 
 **Class Declaration**:
 
-```
+```java
 public final class Database
 ```
 
